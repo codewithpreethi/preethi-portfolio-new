@@ -1,0 +1,15 @@
+export default [
+  { role: 'AI Developer Intern', company: 'Zophrix Private Limited', period: '19 October 2026 – 17 December 2026', status: 'Completed',
+    certificate: '/certificates/zophrix-internship.png',
+    points: ['Developed responsive web interfaces using React.js, JavaScript, HTML5 and CSS3.',
+      'Worked on CyberCues authentication modules, including Sign In/Sign Up page redesign and Google authentication integration.',
+      'Integrated REST APIs and contributed to Zophrix UI enhancements.',
+      'Contributed to Aronixx product catalogue management, image uploads, price-history tracking and bulk product upload features.'],
+    tech: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'REST APIs'] },
+  { role: 'Java Developer Intern', company: 'Codtech IT Solutions', period: 'Jun 2025 – Aug 2025', status: 'Completed',
+    points: ['Completed a six-week internship focused on Core Java and programming fundamentals.',
+      'Practised problem-solving and logical programming.',
+      'Worked on assigned Java development tasks and projects.',
+      'Applied object-oriented programming concepts to develop efficient solutions.'],
+    tech: ['Java', 'Core Java', 'OOP'] },
+]
