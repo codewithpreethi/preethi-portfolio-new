@@ -14,7 +14,9 @@ function Btn({ children, className = '', ...p }) {
   const move = (e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px,${(e.clientY - r.top - r.height / 2) * 0.25}px)` }
   return <a className={'btn ' + className} onMouseMove={move} onMouseLeave={(e) => (e.currentTarget.style.transform = '')} {...p}>{children}</a>
 }
-const Resume = ({ className }) => <Btn className={'grad ' + className} href={contact.resume} download={contact.resumeName}><Download size={16} />Download Resume</Btn>
+const BASE = import.meta.env.BASE_URL
+
+const Resume = ({ className }) => <Btn className={'grad ' + className} href={`${BASE}${contact.resume.replace(/^\//, '')}`} download={contact.resumeName}><Download size={16} />Download Resume</Btn>
 
 function Tilt({ children, className = '' }) {
   const move = (e) => { const r = e.currentTarget.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5
@@ -177,15 +179,55 @@ function Portfolio() {
 
     <main id="top">
       <section className="hero">
-        <div className="rv">
-          <p className="hi">Hi, I'm</p><h1>Preethi V</h1>
-          <p className="role">{role}<b className="caret" /></p>
-          <p className="lead">B.Tech Information Technology student building full stack apps with Java, SQL, React and Node.js.</p>
-          <div className="cta"><Btn className="ghost" href="#projects">View Projects</Btn><Resume />
-            {social.slice(0, 2).map(([h, I, l]) => <a key={l} className="ico" href={h} target="_blank" rel="noreferrer" aria-label={l}><I size={20} /></a>)}</div>
+  <div className="rv">
+    <p className="hi">Hi, I'm</p>
+    <h1>Preethi V</h1>
+
+    <p className="role">
+      {role}
+      <b className="caret" />
+    </p>
+
+    <p className="lead">
+      B.Tech Information Technology student building full stack apps with Java, SQL, React and Node.js.
+    </p>
+
+    <div className="cta">
+      <Btn className="ghost" href="#projects">View Projects</Btn>
+      <Resume />
+
+      {social.slice(0, 2).map(([h, I, l]) => (
+        <a
+          key={l}
+          className="ico"
+          href={h}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={l}
+        >
+          <I size={20} />
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div className="ph rv">
+    <div>
+      {noPhoto ? (
+        <div className="phf">
+          <User size={72} />
+          <span>Add src: public/profile.jpg</span>
         </div>
-        <div className="ph rv"><div>{noPhoto ? <div className="phf"><User size={72} /><span>Add src: public/profile.jpg</span></div> : <img src="/profile.jpg" alt="Portrait of Preethi V" onError={() => setNoPhoto(true)} />}</div></div>
-      </section>
+      ) : (
+        <img
+          src={`${BASE}profile.jpg`}
+          alt="Portrait of Preethi V"
+          onError={() => setNoPhoto(true)}
+        />
+      )}
+    </div>
+  </div>
+</section>
 
       <Sec id="about" title="About me">
         <div className="two about"><p className="rv big">I'm Preethi, a B.Tech Information Technology student at Jeppiaar Institute of Technology (2023–2027). I build full stack applications with Java, SQL, React and Node.js, and I enjoy turning practical problems into clean, working software. After a Java Developer internship at Codtech IT Solutions, I completed an AI Developer internship at Zophrix, where I worked on React interfaces, authentication flows and REST API integrations. I'm looking for a Software Engineer or Full Stack Developer role where I can keep learning and ship real features.</p>
